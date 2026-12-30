@@ -12,9 +12,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.4'
-      - name: Fix AndroidManifest
+      - name: Prepare Android Resources
         run: |
           python3 -c '
+          import os, base64
+          os.makedirs("app/src/main/res/values", exist_ok=True)
+          os.makedirs("app/src/main/res/mipmap-xxxhdpi", exist_ok=True)
           url = "http" + "://schemas." + "android." + "com/apk/res/android"
           xml = f"""<?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="{url}">
@@ -34,6 +37,9 @@ jobs:
               </application>
           </manifest>"""
           open("app/src/main/AndroidManifest.xml", "w").write(xml)
+          open("app/src/main/res/values/strings.xml", "w").write("""<?xml version="1.0" encoding="utf-8"?><resources><string name="app_name">PDF Reader</string></resources>""")
+          png = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==")
+          open("app/src/main/res/mipmap-xxxhdpi/ic_launcher.png", "wb").write(png)
           '
       - name: Build Debug APK
         run: gradle assembleDebug
