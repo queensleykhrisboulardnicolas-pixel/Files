@@ -15,7 +15,7 @@ jobs:
       - name: Fix AndroidManifest
         run: |
           python3 -c '
-          url = "http://" + "https://android.com"
+          url = "http" + "://schemas." + "android." + "com/apk/res/android"
           xml = f"""<?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="{url}">
               <uses-permission android:name="android.permission.INTERNET" />
